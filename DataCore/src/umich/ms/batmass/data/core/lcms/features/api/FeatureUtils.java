@@ -37,11 +37,11 @@ public class FeatureUtils {
         //double y1 = rect.getY();
         //double y2 = rect.getMaxY();
         double y1 = Math.min(rect.getMinY(), rect.getMaxY());
-        return Geometries.rectangle(rect.getMinX(), y1, rect.getMaxX(), y1 + rect.getHeight());
+        return Geometries.rectangle(rect.getMinX(), y1, rect.getMaxX(), rect.getMaxY());
     }
 
     public static Rectangle2D geometryRtreeToAwt(Rectangle rect) {
-        return new Rectangle2D.Float(rect.x1(), rect.y2(), rect.x2()-rect.x1(), rect.y2()-rect.y1());
+        return new Rectangle2D.Float(rect.x1(), rect.y1(), rect.x2()-rect.x1(), rect.y2()-rect.y1());
     }
 
     public static Point geometryAwtToRtree(Point2D point) {
